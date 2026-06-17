@@ -4,6 +4,12 @@ An end-to-end Power BI solution analyzing retail sales transactions. Features in
 # Retail Sales Performance Analysis
 
 An end-to-end Business Intelligence solution built in Power BI Desktop to transform transactional sales data into actionable executive insights. This project addresses specific business requirements surrounding product performance, time-series trends, and interactive filtering control.
+<img width="1124" height="627" alt="image" src="https://github.com/user-attachments/assets/44070046-83ff-4ca3-97d5-c0d116660afb" />
+<img width="1105" height="624" alt="image" src="https://github.com/user-attachments/assets/eef9abc9-c8e8-4bde-9964-2490d894bf5e" />
+<img width="1039" height="664" alt="image" src="https://github.com/user-attachments/assets/8c010dcb-fb7a-42f4-aec2-7b15baa6fbd7" />
+<img width="1128" height="618" alt="image" src="https://github.com/user-attachments/assets/bcdab85d-4292-4c6f-80fa-926b3e209b37" />
+<img width="1139" height="636" alt="image" src="https://github.com/user-attachments/assets/885577c2-b78f-40b0-a99b-48b8293426f2" />
+
 
 ## Business Requirements Addressed
 * **Top/Bottom Analysis:** Dynamically isolates the Top 5 and Bottom 5 products based on Sales Volume, Quantity Sold, and Profitability.
