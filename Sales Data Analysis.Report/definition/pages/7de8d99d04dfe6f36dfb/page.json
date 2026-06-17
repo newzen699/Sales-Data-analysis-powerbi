@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "7de8d99d04dfe6f36dfb",
+  "displayName": "Edit Interactions(II)",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "c6d0c9d5098521e6f0b3",
+      "target": "9fd93bd0f3bfd6d60696",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c6d0c9d5098521e6f0b3",
+      "target": "f990b489ee733e2974d0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c6d0c9d5098521e6f0b3",
+      "target": "db5706b88aec8b1f1f81",
+      "type": "NoFilter"
+    },
+    {
+      "source": "97424c72f7d982070d66",
+      "target": "abe1683b70593abf88cf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "97424c72f7d982070d66",
+      "target": "a2874d3371d5643a29e9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "97424c72f7d982070d66",
+      "target": "3465b18b3dc886ae4684",
+      "type": "NoFilter"
+    }
+  ]
+}

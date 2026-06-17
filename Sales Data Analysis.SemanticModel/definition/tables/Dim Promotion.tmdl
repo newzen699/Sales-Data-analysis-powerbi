@@ -1,0 +1,70 @@
+table 'Dim Promotion'
+	lineageTag: 2f2e3674-d3ec-4448-a00e-446b4f9c475f
+
+	column PromotionID
+		dataType: string
+		lineageTag: a603e9f9-9bfe-463e-8c72-eecce248591e
+		summarizeBy: none
+		sourceColumn: PromotionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Promotion Name'
+		dataType: string
+		lineageTag: 8cfb2a9f-5265-4929-83fa-472d1f952123
+		summarizeBy: none
+		sourceColumn: Promotion Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ad Type'
+		dataType: string
+		lineageTag: 81d4e732-1d6b-43c9-a853-160cc9acf6a4
+		summarizeBy: none
+		sourceColumn: Ad Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Coupon Code'
+		dataType: string
+		lineageTag: 23a622c1-816e-4aca-8713-ad1d3e4c16e1
+		summarizeBy: none
+		sourceColumn: Coupon Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Reduction Type'
+		dataType: string
+		lineageTag: 3d4126f5-5f60-4d32-97a1-7208027d3e15
+		summarizeBy: none
+		sourceColumn: Price Reduction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Percentage'
+		dataType: string
+		lineageTag: f09a3f13-034e-4010-845f-7ed1f44b64a3
+		summarizeBy: none
+		sourceColumn: Discount Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Promotion' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Learning 2025\Data analytics\Complete Data Analysis Bootcamp from Basics to Advanced\Power BI\Power BI Projects\Project 1-Sales Data Analysis\Store+Data.xlsx"), null, true),
+				    #"Dim Promotion _Sheet" = Source{[Item="Dim Promotion ",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(#"Dim Promotion _Sheet",{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"PromotionID", type text}, {"Promotion Name", type text}, {"Ad Type", type text}, {"Coupon Code", type text}, {"Price Reduction Type", type text}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type1", "Discount Percentage", each if [Price Reduction Type] = "20" then 20 else if [Price Reduction Type] = "10" then 10 else if [Price Reduction Type] = "50" then 50 else if [Price Reduction Type] = "70" then 70 else null),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Conditional Column",{"Discount Percentage"}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Removed Columns", "Discount Percentage", each if [Price Reduction Type] = "20% off" then 20 else if [Price Reduction Type] = "10% off" then 10 else if [Price Reduction Type] = "50% off" then 50 else if [Price Reduction Type] = "70% off" then 70 else 50)
+				in
+				    #"Added Conditional Column1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

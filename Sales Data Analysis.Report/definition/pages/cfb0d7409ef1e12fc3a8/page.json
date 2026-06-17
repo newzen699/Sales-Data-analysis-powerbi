@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "cfb0d7409ef1e12fc3a8",
+  "displayName": "Comparing Sales/Profit/Quantity",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

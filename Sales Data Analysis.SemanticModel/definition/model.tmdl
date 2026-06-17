@@ -1,0 +1,27 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim Customers","Dim Product","Dim Promotion","Fact Table","Measures Table"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Dim Customers'
+ref table 'Dim Product'
+ref table 'Dim Promotion'
+ref table 'Fact Table'
+ref table DateTableTemplate_77834b51-699f-4933-a7f7-bbdf726258ff
+ref table 'Date Table 1'
+ref table LocalDateTable_ab01dd57-eab3-4a44-96b9-9c1874e66e41
+ref table 'Date Table 2'
+ref table LocalDateTable_ccf30469-3da3-4319-b287-064bea87cd96
+ref table 'Measures Table'
+
+ref cultureInfo en-IN
+

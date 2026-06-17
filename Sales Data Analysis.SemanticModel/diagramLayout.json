@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 394.65161617748981,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 203.55038528267124,
+            "y": 283.65584912757186
+          },
+          "nodeIndex": "Dim Customers",
+          "nodeLineageTag": "17ef73dd-5a9f-479c-92d7-5ae61fcc58ba",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 167.72278323476306,
+            "y": 0
+          },
+          "nodeIndex": "Dim Product",
+          "nodeLineageTag": "93e5396e-2113-4c7e-af71-8484db736c93",
+          "size": {
+            "height": 181.605846820703,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 849.01954192227163,
+            "y": 0
+          },
+          "nodeIndex": "Dim Promotion",
+          "nodeLineageTag": "2f2e3674-d3ec-4448-a00e-446b4f9c475f",
+          "size": {
+            "height": 240.36209710906161,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 523.67918373294651,
+            "y": 0
+          },
+          "nodeIndex": "Fact Table",
+          "nodeLineageTag": "4cdae495-c21e-48dc-bd96-a23aa5aef141",
+          "size": {
+            "height": 336.99858901663981,
+            "width": 203.72842716820378
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 671.55038528267141,
+            "y": 363.15373265253157
+          },
+          "nodeIndex": "Date Table 1",
+          "nodeLineageTag": "12151dcd-5f68-43f0-91b7-1d52f8165df6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1081.5739754527456,
+            "y": 165.82792456378593
+          },
+          "nodeIndex": "Date Table 2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1197.8511922179825,
+            "y": 229.57686632626576
+          },
+          "nodeIndex": "Measures Table",
+          "nodeLineageTag": "38353078-a83b-49c2-859a-0cf1ee4b7657",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 89.192590520569979,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

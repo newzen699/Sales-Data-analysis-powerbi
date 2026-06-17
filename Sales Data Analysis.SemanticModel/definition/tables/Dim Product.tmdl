@@ -1,0 +1,52 @@
+table 'Dim Product'
+	lineageTag: 93e5396e-2113-4c7e-af71-8484db736c93
+
+	column ProductID
+		dataType: string
+		lineageTag: a55bc0c4-9c52-4664-b108-6bff2fbd64f2
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: d1430e69-b9ef-4a24-9e10-2a5721c083a6
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Line'
+		dataType: string
+		lineageTag: ba1b2b62-b312-4cd8-bb9c-39fd0e98fa8a
+		summarizeBy: none
+		sourceColumn: Product Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Per Unit(INR)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ee8cca3-cfaa-4855-b4d6-09af4c11c17a
+		summarizeBy: none
+		sourceColumn: Price Per Unit(INR)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Product' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Learning 2025\Data analytics\Complete Data Analysis Bootcamp from Basics to Advanced\Power BI\Power BI Projects\Project 1-Sales Data Analysis\Store+Data.xlsx"), null, true),
+				    #"Dim Product_Sheet" = Source{[Item="Dim Product",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Dim Product_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductID", type text}, {"Product Name", type text}, {"Product Line", type text}, {"Price (INR)", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Price (INR)", "Price Per Unit(INR)"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
